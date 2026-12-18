@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Mahi's birthday letter</title>
+<meta name="claude:search" content="A princess-style birthday love letter. A sealed pink envelope with a gold crown sits on a sparkly blush background. Tapping it opens the flap, bursts fairy dust, and reveals a heartfelt letter on ornate stationery that the reader scrolls through. Also called an animated digital birthday card or love letter website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap">
+<style>
+  /* Layout: a centered envelope gate, then one stationery sheet that holds the letter. Princess palette of blush, rose, lilac, pearl and gold. One deliberate light look. */
+  :root {
+    --blush: #ffeef4;
+    --lilac-bg: #f6ebfb;
+    --pearl: #fffafc;
+    --berry: #4a2038;
+    --rose: #c2487a;
+    --lilac: #b99be6;
+    --gold: #dba94c;
+    --mauve: #86596f;
+    --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
+    --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--blush);
+    background-image:
+      radial-gradient(40rem 30rem at 10% -5%, rgba(241, 154, 184, 0.38), transparent 62%),
+      radial-gradient(40rem 34rem at 100% 40%, rgba(185, 155, 230, 0.26), transparent 62%),
+      linear-gradient(180deg, var(--blush), var(--lilac-bg) 60%, var(--blush));
+    color: var(--berry);
+    font-family: var(--font-body);
+    font-weight: 500;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  #sky, #burst {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #sky { z-index: 0; }
+  #burst { z-index: 5; }
+
+  .crown { display: block; width: 5.4rem; height: auto; filter: drop-shadow(0 4px 8px rgba(185, 133, 47, 0.35)); }
+  .crown-sm { width: 3.6rem; margin: 0 auto; }
+
+  .eyebrow {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  .grad { color: var(--rose); padding: 0 0.12em 0.08em; }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .grad {
+      background: linear-gradient(100deg, #d4568a 10%, #b98ae0 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Envelope gate (only when JavaScript runs) */
+  .gate { display: none; }
+  .js .gate {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    padding-block: clamp(2rem, 7vh, 4.5rem) 3rem;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .gate-name {
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: clamp(4.4rem, 22vw, 7rem);
+    line-height: 1.1;
+  }
+
+  .env-btn {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-top: 1.4rem;
+    display: block;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 16px 22px rgba(194, 72, 122, 0.3));
+  }
+  .env-btn:disabled { cursor: default; }
+  .env-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 12px; border-radius: 14px; }
+
+  .env {
+    display: block;
+    position: relative;
+    width: min(84vw, 21rem);
+    aspect-ratio: 3 / 2;
+    perspective: 900px;
+    animation: bob 4s ease-in-out infinite;
+  }
+  .env > span { position: absolute; display: block; }
+
+  .env-back { inset: 0; border-radius: 10px; background: linear-gradient(180deg, #f393b6, #ec7fa6); }
+
+  .env-paper {
+    left: 7%;
+    right: 7%;
+    bottom: 5%;
+    height: 88%;
+    z-index: 2;
+    border-radius: 6px;
+    background: var(--pearl);
+    box-shadow: 0 1px 6px rgba(74, 32, 56, 0.18);
+    padding: 0.8rem 0.9rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 1s cubic-bezier(0.3, 0.8, 0.25, 1) 0.5s;
+  }
+  .paper-script { display: block; font-family: var(--font-script); font-size: 1.7rem; line-height: 1.1; color: var(--rose); }
+  .env-paper i { display: block; width: 100%; height: 5px; border-radius: 3px; background: rgba(194, 72, 122, 0.18); }
+  .env-paper i:nth-of-type(2) { width: 82%; }
+  .env-paper i:nth-of-type(3) { width: 64%; }
+
+  .env-front {
+    inset: 0;
+    z-index: 3;
+    border-radius: 10px;
+    background: linear-gradient(165deg, #fcc9dc, #f7a9c7);
+    clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-flap {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 54%;
+    z-index: 4;
+    background: linear-gradient(180deg, #f58cb2, #f9a8c6);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1), z-index 0s 0.35s;
+  }
+  .env .env-seal {
+    left: 50%;
+    top: 54%;
+    width: 3.3rem;
+    height: 3.3rem;
+    margin: -1.65rem 0 0 -1.65rem;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fbe3a0, #dba94c 58%, #b9852f);
+    box-shadow: 0 3px 8px rgba(120, 70, 10, 0.35), inset 0 -2px 4px rgba(120, 70, 10, 0.3);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .env-seal svg { width: 1.5rem; height: 1.5rem; fill: #fff7fa; }
+
+  @media (hover: hover) {
+    .env-btn:hover .env-flap { transform: rotateX(16deg); }
+  }
+  .gate.opening .env { animation: none; }
+  .gate.opening .env-flap { transform: rotateX(180deg); z-index: 1; }
+  .gate.opening .env-paper { transform: translateY(-58%); }
+  .gate.opening .env-seal { transform: scale(1.5); opacity: 0; }
+  .gate.leaving { opacity: 0; transform: scale(0.97); }
+
+  .tap {
+    margin: 1.6rem 0 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--rose);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  .gate.opening .tap { opacity: 0; animation: none; transition: opacity 0.3s; }
+
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  /* Letter */
+  .js #letter { display: none; }
+  .js.opened #letter { display: block; animation: rise 1s ease both; }
+  .js.opened .gate { display: none; }
+  #letter:focus { outline: none; }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 36rem;
+    min-width: 0;
+    margin: 1.5rem auto 3rem;
+    padding: 2.2rem 1.5rem 0;
+    background: rgba(255, 250, 252, 0.93);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 0 0 7px rgba(255, 250, 252, 0.9),
+      inset 0 0 0 8px rgba(219, 169, 76, 0.4),
+      0 0 0 1px rgba(219, 169, 76, 0.45),
+      0 24px 60px rgba(194, 72, 122, 0.18);
+  }
+  @media (min-width: 34rem) { .sheet { padding: 3rem 3rem 0; } }
+
+  .hero { text-align: center; padding-bottom: 0.4rem; }
+  h1 { margin: 0.4rem 0 0; font-family: var(--font-script); font-weight: 400; line-height: 1; }
+  h1 .small { display: block; font-size: clamp(2rem, 9vw, 2.8rem); color: var(--mauve); }
+  h1 .name { display: inline-block; font-size: clamp(4.6rem, 22vw, 7rem); line-height: 1.1; }
+
+  .orn { display: flex; align-items: center; justify-content: center; gap: 0.8rem; max-width: 16rem; margin: 1.2rem auto 2rem; }
+  .orn span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(219, 169, 76, 0.85)); }
+  .orn span:last-child { transform: scaleX(-1); }
+  .orn svg { width: 1.1rem; height: 1.1rem; fill: var(--gold); }
+
+  .letter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-size: clamp(1.28rem, 1.12rem + 0.6vw, 1.46rem);
+    line-height: 1.6;
+  }
+  .letter-body p { margin: 0; }
+  .salute { font-family: var(--font-script); font-size: 2.7rem; line-height: 1.1; color: var(--rose); }
+  .seen {
+    font-family: var(--font-script);
+    font-size: clamp(3.4rem, 15vw, 4.8rem);
+    line-height: 1.05;
+    text-align: center;
+    color: var(--rose);
+    padding-block: 0.4rem;
+  }
+  .glow { font-style: italic; font-weight: 600; color: var(--rose); }
+  .sign { margin-top: 0.8rem; font-family: var(--font-script); font-size: 3rem; line-height: 1.1; color: var(--rose); }
+  .ps { font-style: italic; color: var(--mauve); }
+
+  .foot {
+    margin-top: 2.6rem;
+    padding-block: 1.6rem 2.2rem;
+    border-top: 1px solid rgba(219, 169, 76, 0.5);
+    text-align: center;
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--mauve);
+  }
+  .foot p { margin: 0; }
+
+  /* Lines start a little dimmed, then brighten as they scroll in */
+  .js .r { opacity: 0.5; transform: translateY(8px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .js .r.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .env, .tap, .js.opened #letter { animation: none; }
+    .js .r { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8dc92"/>
+      <stop offset="0.5" stop-color="#dba94c"/>
+      <stop offset="1" stop-color="#f3d27f"/>
+    </linearGradient>
+    <symbol id="crown" viewBox="0 0 120 84">
+      <path d="M12 68 L5 26 L37 46 L60 14 L83 46 L115 26 L108 68 Z" fill="url(#goldg)" stroke="#b9852f" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="12" y="66" width="96" height="12" rx="4" fill="url(#goldg)" stroke="#b9852f" stroke-width="2"/>
+      <circle cx="6" cy="24" r="5" fill="#f6a5c2" stroke="#b9852f" stroke-width="1.5"/>
+      <circle cx="60" cy="11" r="6.5" fill="#f6a5c2" stroke="#b9852f" stroke-width="1.5"/>
+      <circle cx="114" cy="24" r="5" fill="#f6a5c2" stroke="#b9852f" stroke-width="1.5"/>
+      <circle cx="36" cy="72" r="3.2" fill="#c7a8f0"/>
+      <circle cx="60" cy="72" r="3.6" fill="#f6a5c2"/>
+      <circle cx="84" cy="72" r="3.2" fill="#c7a8f0"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 1 Q12.6 11.4 23 12 Q12.6 12.6 12 23 Q11.4 12.6 1 12 Q11.4 11.4 12 1Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+
+<section id="gate" class="gate" aria-label="A birthday letter for Mahi">
+  <svg class="crown" viewBox="0 0 120 84" aria-hidden="true"><use href="#crown"/></svg>
+  <p class="eyebrow">A birthday letter, just for you</p>
+  <p class="gate-name"><span class="grad">Mahi</span></p>
+  <button id="open" class="env-btn" type="button" aria-label="Open the letter">
+    <span class="env">
+      <span class="env-back"></span>
+      <span class="env-paper"><span class="paper-script">Happy birthday</span><i></i><i></i><i></i></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
+    </span>
+  </button>
+  <p class="tap">Tap to open</p>
+</section>
+
+<main id="letter" tabindex="-1" aria-label="Letter for Mahi">
+  <article class="sheet">
+    <header class="hero">
+      <svg class="crown crown-sm" viewBox="0 0 120 84" aria-hidden="true"><use href="#crown"/></svg>
+      <p class="eyebrow">A letter for your birthday</p>
+      <h1><span class="small">Happy birthday,</span><span class="name grad">Mahi</span></h1>
+      <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#spark"/></svg><span></span></div>
+    </header>
+
+    <div class="letter-body">
+      <p class="salute r">Mahi,</p>
+      <p class="r">Happy birthday, my love.</p>
+      <p class="r">I've been thinking about how to say this for a while, and every version sounded too small. So I'll say it plainly.</p>
+      <p class="seen r">I see you.</p>
+      <p class="r">I see how much you feel. The joy, the heartbreak, other people's pain as if it were your own. I know it wears you out sometimes, and that you wonder if you feel too much. Please hear me on this: <span class="glow">it is the most beautiful thing about you.</span> The world is softer because someone like you is in it.</p>
+      <p class="r">This year, you went through things that would have knocked the walls down on almost anyone. I watched you carry it. I watched you cry, and get back up, and cry again, and get back up again. You thought nobody saw how hard you were fighting. I did. I always did. I have never been prouder of anyone in my life.</p>
+      <p class="r">You never became bitter. You never went cold. After everything, you still light up a room, still dream out loud, still believe in people, still believe in me. Do you know how rare that is? You went through the fire and came out <span class="glow">more yourself, not less.</span></p>
+      <p class="r">You've made me a better person. Every goal I'm chasing has you in it, and I want to build a life worth sharing with you.</p>
+      <p class="r">Some days there is an ocean between us, and I would cross it a thousand times. It has never made me any less yours, and it never will.</p>
+      <p class="r">So here is my wish for your birthday. I hope you finally feel as loved as you are. Not only in the big moments, but on the quiet, ordinary days too. I hope you rest without guilt. And I hope you remember that you never had to earn your place in my life. You already have it, completely, for good.</p>
+      <p class="r">I'm not going anywhere, Mahi. On your best days and your hardest ones, I'm with you.</p>
+      <p class="r">Happy birthday to the girl who feels everything and loves with her whole heart. I'm so lucky she's mine.</p>
+      <p class="sign r">Forever yours</p>
+      <p class="ps r">P.S. I'd choose you again every single time.</p>
+    </div>
+
+    <footer class="foot r">
+      <p>Ontario and England sit five hours apart. This letter reads the same on both sides.</p>
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var gate = document.getElementById('gate');
+  var btn = document.getElementById('open');
+  var letter = document.getElementById('letter');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['#f19ab8', '#dba94c', '#b99be6'];
+
+  // Lines brighten as they scroll into view
+  var items = document.querySelectorAll('.r');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  function sparkle(g, x, y, r) {
+    g.beginPath();
+    g.moveTo(x, y - r);
+    g.quadraticCurveTo(x, y, x + r, y);
+    g.quadraticCurveTo(x, y, x, y + r);
+    g.quadraticCurveTo(x, y, x - r, y);
+    g.quadraticCurveTo(x, y, x, y - r);
+    g.fill();
+  }
+
+  // Ambient fairy dust drifting upward
+  var sky = document.getElementById('sky');
+  var sx = sky.getContext('2d');
+  var bc = document.getElementById('burst');
+  var bx = bc.getContext('2d');
+  var dust = [], w = 0, h = 0, last = 0;
+
+  function build() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    [sky, bc].forEach(function (c) { c.width = w * dpr; c.height = h * dpr; });
+    sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round((w * h) / 16000);
+    dust = [];
+    for (var i = 0; i < n; i++) {
+      dust.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 5 + 3,
+        p: Math.random() * 6.283, s: Math.random() * 0.9 + 0.4,
+        vy: -(Math.random() * 6 + 2), c: COLORS[i % 3]
+      });
+    }
+  }
+
+  function drawDust(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+    last = t;
+    sx.clearRect(0, 0, w, h);
+    for (var i = 0; i < dust.length; i++) {
+      var d = dust[i];
+      d.y += d.vy * dt;
+      if (d.y < -12) d.y = h + 12;
+      sx.globalAlpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin((t / 1000) * d.s + d.p));
+      sx.fillStyle = d.c;
+      sparkle(sx, d.x, d.y, d.r);
+    }
+    sx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(drawDust);
+  }
+
+  build();
+  drawDust(0);
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== w) { build(); if (reduce) drawDust(0); }
+  });
+
+  // Burst of sparkles when the envelope opens
+  var parts = [], running = false, bLast = 0;
+  function stepBurst(t) {
+    var dt = Math.min((t - bLast) / 1000, 0.05);
+    bLast = t;
+    bx.clearRect(0, 0, w, h);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life += dt;
+      var a = 1 - p.life / p.max;
+      if (a <= 0) { parts.splice(i, 1); continue; }
+      p.vy += 380 * dt;
+      p.vx *= 0.99;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      bx.globalAlpha = a;
+      bx.fillStyle = p.c;
+      sparkle(bx, p.x, p.y, p.r);
+    }
+    bx.globalAlpha = 1;
+    if (parts.length) { requestAnimationFrame(stepBurst); }
+    else { running = false; bx.clearRect(0, 0, w, h); }
+  }
+  function burst() {
+    var r = document.querySelector('.env').getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
+    for (var i = 0; i < 70; i++) {
+      var ang = Math.random() * 6.283, sp = Math.random() * 260 + 120;
+      parts.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 120,
+        r: Math.random() * 5 + 3, life: 0, max: 1.4 + Math.random() * 0.9,
+        c: COLORS[i % 3]
+      });
+    }
+    if (!running) { running = true; bLast = performance.now(); requestAnimationFrame(stepBurst); }
+  }
+
+  // Open the envelope
+  var opened = false;
+  function finish() {
+    root.classList.add('opened');
+    window.scrollTo(0, 0);
+    try { letter.focus({ preventScroll: true }); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    if (opened) return;
+    opened = true;
+    btn.disabled = true;
+    if (reduce) { finish(); return; }
+    gate.classList.add('opening');
+    burst();
+    setTimeout(function () { gate.classList.add('leaving'); }, 2100);
+    setTimeout(finish, 2600);
+  });
+})();
+</script>
+
+</body>
+</html>
